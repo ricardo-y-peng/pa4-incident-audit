@@ -28,3 +28,8 @@ cause: the variable name declaired is matrix.python-version
 fix: replace matrix.python in matrix into matrix.python-version
 prevent: always check variable reference
 
+## Fault 6: no agent declaimed in Jenkinsfile
+symptom: no agent is declaimed in the Jenkinsfile
+cause: no agent is declaimed after keyword agent or in the stage
+fix: replace agent non with agent any
+prevent: always declaim agant after keyword agent or in the stage
