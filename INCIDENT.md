@@ -33,3 +33,10 @@ symptom: no agent is declaimed in the Jenkinsfile
 cause: no agent is declaimed after keyword agent or in the stage
 fix: replace agent non with agent any
 prevent: always declaim agant after keyword agent or in the stage
+
+## Fault 7: cache_valid_time error
+synptom: ansible-lint site.yml shows that argument 'cache_valid_time' can't be converted into int
+cause: "cache_valid_time: one hour" in site.yml
+fix: replace one hour with 3600 which equals to one hour
+prevent: always check data type for argument
+
