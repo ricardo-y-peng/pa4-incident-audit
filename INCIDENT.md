@@ -9,3 +9,15 @@ symptom: the down list shows a wrong order
 cause: down list wasn't sort
 fix: add a new line down = sorted(down) to sort down list
 prevent: use sorted() for the list that needs to be sorted
+
+## Fault 3: docker image
+symptom: 1 warning found when running docker build - UndefinedVar: Usage of undefined variable '$SEED' (line 2)
+cause: in the second line LABEL org.bytown.seed=$SEED, the variable SEED had not been defined before
+fix: replace the order of second line LABEL org.bytown.seed=$SEED and the third line ARG SEED=22
+prevent: always define/claim a variable before using it
+
+## Fault 4: ports part of compose.yaml
+symptom: docker compose config shows that services.linkwatch.ports must be a array
+cause: the formatting(or datatype) of ports part of compose.yaml is wrong, it must be string
+fix: turn it into list form of YAML
+prevent: always remember that ports part in compose.yaml is list datatype
