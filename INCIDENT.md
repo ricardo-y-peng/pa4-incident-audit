@@ -21,3 +21,10 @@ symptom: docker compose config shows that services.linkwatch.ports must be a arr
 cause: the formatting(or datatype) of ports part of compose.yaml is wrong, it must be string
 fix: turn it into list form of YAML
 prevent: always remember that ports part in compose.yaml is list datatype
+
+## Fault 5: matrix in ci.yml
+symptom: matrix.python in matrix doesn't exist
+cause: the variable name declaired is matrix.python-version
+fix: replace matrix.python in matrix into matrix.python-version
+prevent: always check variable reference
+
