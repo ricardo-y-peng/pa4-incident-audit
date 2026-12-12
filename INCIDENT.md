@@ -40,3 +40,8 @@ cause: "cache_valid_time: one hour" in site.yml
 fix: replace one hour with 3600 which equals to one hour
 prevent: always check data type for argument
 
+## Fault 8: path variable in ansible
+synptom: by comparing the output of cat group_vars/all.yml and the variables used in site.yml, found that {{app_folder}} is not defined in group_vars/all.yml
+cause: all.yml doesn't define app_folder but app_dir
+fix: replace {{app_folder}} with {{app_dir}} in the site.yml file
+prevent: always use defined variable, and check if variable is defined in the group_vars/all.yml file
